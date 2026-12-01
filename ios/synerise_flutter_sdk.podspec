@@ -1,8 +1,8 @@
-SYNERISE_SDK_FRAMEWORK_VERSION = '6.1.2'
+SYNERISE_SDK_FRAMEWORK_VERSION = '6.1.3'
 
 Pod::Spec.new do |s|
   s.name             = 'synerise_flutter_sdk'
-  s.version          = '3.1.0'
+  s.version          = '3.1.1'
   s.summary          = 'Synerise SDK plugin for Flutter'
   s.description      = 'Flutter plugin for Synerise SDK'
   s.homepage         = 'http://synerise.com'

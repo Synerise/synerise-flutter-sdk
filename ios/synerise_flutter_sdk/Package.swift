@@ -3,7 +3,7 @@
 
 import PackageDescription
 
-let syneriseSdkVersion: Version = "6.1.2"
+let syneriseSdkVersion: Version = "6.1.3"
 
 let package = Package(
     name: "synerise_flutter_sdk",
