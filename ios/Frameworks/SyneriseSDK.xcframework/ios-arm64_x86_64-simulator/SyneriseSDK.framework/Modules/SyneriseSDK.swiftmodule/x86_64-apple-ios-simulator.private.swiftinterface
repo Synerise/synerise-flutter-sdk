@@ -1,0 +1,1756 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name SyneriseSDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import BackgroundTasks
+import CommonCrypto
+import CoreData
+import CoreLocation
+import CoreServices
+import CoreTelephony
+import CryptoKit
+import Foundation
+import SQLite3
+import Security
+import Swift
+@_exported import SyneriseSDK
+import SystemConfiguration
+import UIKit
+import UserNotifications
+import UserNotificationsUI
+@preconcurrency import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import os
+@objc(SNRTrackerAutoTrackMode) public enum TrackerAutoTrackMode : Swift::Int {
+  case plain
+  case fine
+  case disabled
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRTrackerAutoTrackingSettings) public class TrackerAutoTrackingSettings : ObjectiveC::NSObject {
+  @objc public var enabled: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var mode: SyneriseSDK::TrackerAutoTrackMode {
+    @objc get
+    @objc set
+  }
+  @objc public var excludedClasses: [Swift::AnyClass] {
+    @objc get
+    @objc set
+  }
+  @objc public var excludedViewTags: [Swift::Int] {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+}
+@objc(SNRPromotionIdentifierType) public enum PromotionIdentifierType : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRPromotionIdentifierTypeUUID) case uuid = 0
+  @objc(SNRPromotionIdentifierTypeCode) case code
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(SNRPromotionIdentifier) public class PromotionIdentifier : SyneriseSDK::BaseModel {
+  @objc final public let key: Swift::String
+  @objc final public let value: Swift::String
+  @objc public init(type: SyneriseSDK::PromotionIdentifierType, value: Swift::String)
+  @objc(initWithUUID:) convenience public init(uuid: Swift::String)
+  @objc(initWithCode:) convenience public init(code: Swift::String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRProductViewedEvent) final public class ProductViewedEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithLabel:productName:productId:) public init(label: Swift::String, productName: Swift::String, productId: Swift::String)
+  @objc(initWithLabel:productName:productId:andParams:) public init(label: Swift::String, productName: Swift::String, productId: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc final public func setIsRecommended(_ isRecommended: Swift::Bool)
+  @objc final public func setCategory(_ category: Swift::String)
+  @objc final public func setURL(_ url: Foundation::URL)
+  @objc deinit
+}
+@objc(SNRPromotionDiscountType) public enum PromotionDiscountType : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRPromotionDiscountTypeNone) case none = 0
+  @objc(SNRPromotionDiscountTypePercent) case percent
+  @objc(SNRPromotionDiscountTypeAmount) case amount
+  @objc(SNRPromotionDiscountType2For1) case twoForOne
+  @objc(SNRPromotionDiscountTypePoints) case points
+  @objc(SNRPromotionDiscountTypeMultibuy) case multibuy
+  @objc(SNRPromotionDiscountTypeExactPrice) case exactPrice
+  @objc(SNRPromotionDiscountTypeDigitalCashback) case digitalCashback
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::PromotionDiscountType
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRProductRemovedFromCartEvent) final public class ProductRemovedFromCartEvent : SyneriseSDK::CartEvent {
+  @objc(initWithLabel:sku:finalPrice:quantity:) public init(label: Swift::String, sku: Swift::String, finalPrice: SyneriseSDK::UnitPrice, quantity: Swift::Int)
+  @objc(initWithLabel:sku:finalPrice:quantity:andParams:) public init(label: Swift::String, sku: Swift::String, finalPrice: SyneriseSDK::UnitPrice, quantity: Swift::Int, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRInjectorSettings) public class InjectorSettings : ObjectiveC::NSObject {
+  @objc public var automatic: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+}
+@objc(SNRDocumentApiQuery) public class DocumentApiQuery : ObjectiveC::NSObject {
+  @objc final public let slug: Swift::String
+  @objc public var productId: Swift::String?
+  @objc public var itemsIds: [Swift::String]?
+  @objc public var itemsExcluded: [Swift::String]?
+  @objc public var additionalFilters: Swift::String?
+  @objc public var filtersJoiner: SyneriseSDK::RecommendationFiltersJoinerRule
+  @objc public var additionalElasticFilters: Swift::String?
+  @objc public var elasticFiltersJoiner: SyneriseSDK::RecommendationFiltersJoinerRule
+  @objc public var displayAttribute: [Swift::String]?
+  @objc public var includeContextItems: Swift::Bool
+  @objc public var params: [Swift::String : Any]?
+  @objc(initWithSlug:) public init(slug: Swift::String)
+  @objc deinit
+}
+@objc(SNRInternalEventSource) public enum InternalEventSource : Swift::Int {
+  @objc(SNRInternalEventSourceSDK) case sdk
+  @objc(SNRInternalEventSourceInAppService) case inAppService
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRInternalEvent) public class InternalEvent : SyneriseSDK::Event {
+  @objc public var source: SyneriseSDK::InternalEventSource
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithLabel:action:) public init(label: Swift::String, action: Swift::String)
+  @objc(initWithLabel:action:andParams:) public init(label: Swift::String, action: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRPushClickedEvent) final public class PushClickedEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+public typealias SNRLocalizableStringKey = Swift::String
+public enum SyneriseLocalizable {
+  public static let OK: Swift::String
+  public static let CANCEL: Swift::String
+}
+@_inheritsConvenienceInitializers @objc(SNRGeneralSettings) public class GeneralSettings : ObjectiveC::NSObject {
+  @objc public var enabled: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var doNotTrack: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var appGroupIdentifier: Swift::String? {
+    @objc get
+    @objc set
+  }
+  @objc public var keychainGroupIdentifier: Swift::String? {
+    @objc get
+    @objc set
+  }
+  @objc public var minTokenRefreshInterval: Foundation::TimeInterval {
+    @objc get
+    @objc set
+  }
+  @objc public var SSLPinningPinset: [Swift::String]? {
+    @objc get
+    @objc set
+  }
+  @objc public var shouldDestroySessionOnApiKeyChange: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var localizable: [SyneriseSDK::SNRLocalizableStringKey : Swift::String]? {
+    @objc get
+    @objc set
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+public typealias SNRPromotionTypeString = Swift::String
+public enum PromotionTypeString {
+  public static let unknown: Swift::String
+  public static let membersOnly: Swift::String
+  public static let custom: Swift::String
+  public static let general: Swift::String
+  public static let handbill: Swift::String
+}
+@objc(SNRPromotionType) public enum PromotionType : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRPromotionTypeUnknown) case unknown = 0
+  @objc(SNRPromotionTypeMembersOnly) case membersOnly
+  @objc(SNRPromotionTypeCustom) case custom
+  @objc(SNRPromotionTypeGeneral) case general
+  @objc(SNRPromotionTypeHandbill) case handbill
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::PromotionType
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRAssignVoucherData) public class AssignVoucherData : SyneriseSDK::BaseModel {
+  @objc final public let code: Swift::String
+  @objc final public let expireIn: Foundation::Date?
+  @objc final public let redeemAt: Foundation::Date?
+  @objc final public let assignedAt: Foundation::Date?
+  @objc final public let createdAt: Foundation::Date
+  @objc final public let updatedAt: Foundation::Date
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRTrackerSettings) public class TrackerSettings : ObjectiveC::NSObject {
+  @objc final public let autoTracking: SyneriseSDK::TrackerAutoTrackingSettings
+  @objc final public let tracking: SyneriseSDK::TrackerDeclarativeTrackingSettings
+  @objc public var isBackendTimeSyncRequired: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var minBatchSize: Swift::Int {
+    @objc get
+    @objc set
+  }
+  @objc public var maxBatchSize: Swift::Int {
+    @objc get
+    @objc set
+  }
+  @objc public var autoFlushTimeout: Foundation::TimeInterval {
+    @objc get
+    @objc set
+  }
+  @objc public var eventsTriggeringFlush: [Swift::String] {
+    @objc get
+    @objc set
+  }
+  @objc public var locationAutomatic: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+}
+public let SNRSyneriseDomain: Swift::String
+public let SNRSyneriseBundleIdentifier: Swift::String
+public let SNRSyneriseVersion: Swift::String
+public let SNRErrorDomain: Swift::String
+@objc(SNRSyneriseDelegate) public protocol SyneriseDelegate {
+  @objc(SNR_initialized) optional func snr_initialized()
+  @objc(SNR_initializationError:) optional func snr_initializationError(error: Foundation::NSError)
+  @objc(SNR_registerForPushNotificationsIsNeeded) optional func snr_registerForPushNotificationsIsNeeded()
+  @objc(SNR_registerForPushNotificationsIsNeededByOrigin:) optional func snr_registerForPushNotificationsIsNeeded(origin: SyneriseSDK::PushNotificationsRegistrationOrigin)
+  @objc(SNR_handledActionWithURL:) optional func snr_handledAction(url: Foundation::URL)
+  @objc(SNR_handledActionWithURL:source:) optional func snr_handledAction(url: Foundation::URL, source: SyneriseSDK::SyneriseSource)
+  @objc(SNR_handledActionWithDeepLink:) optional func snr_handledAction(deepLink: Swift::String)
+  @objc(SNR_handledActionWithDeepLink:source:) optional func snr_handledAction(deepLink: Swift::String, source: SyneriseSDK::SyneriseSource)
+}
+@objc(SNRNotificationDelegate) public protocol NotificationDelegate {
+  @objc(SNR_notificationDidReceive:) optional func snr_notificationDidReceive(notificationInfo: SyneriseSDK::NotificationInfo)
+  @objc(SNR_notificationDidDismiss:) optional func snr_notificationDidDismiss(notificationInfo: SyneriseSDK::NotificationInfo)
+  @objc(SNR_notificationClicked:) optional func snr_notificationClicked(notificationInfo: SyneriseSDK::NotificationInfo)
+  @objc(SNR_notificationActionButtonClicked:actionButton:) optional func snr_notificationClicked(notificationInfo: SyneriseSDK::NotificationInfo, actionButton: Swift::String)
+}
+@_inheritsConvenienceInitializers @objc(SNRSynerise) final public class Synerise : ObjectiveC::NSObject {
+  @objc public static var settings: SyneriseSDK::Settings {
+    @objc get
+  }
+  @objc(setDelegate:) public static func setDelegate(_ delegate: (any SyneriseSDK::SyneriseDelegate)?)
+  @objc(setNotificationDelegate:) public static func setNotificationDelegate(_ delegate: (any SyneriseSDK::NotificationDelegate)?)
+  @objc(initializeWithApiKey:) public static func initialize(apiKey: Swift::String)
+  @objc(initializeWithApiKey:andBaseUrl:) public static func initialize(apiKey: Swift::String, baseUrl: Swift::String?)
+  @objc(initializeWithApiKey:andBaseUrl:config:) public static func initialize(apiKey: Swift::String, baseUrl: Swift::String?, config: SyneriseSDK::InitializationConfig?)
+  @objc(changeApiKey:) public static func changeApiKey(_ newApiKey: Swift::String)
+  @objc(changeApiKey:config:) public static func changeApiKey(_ newApiKey: Swift::String, config: SyneriseSDK::InitializationConfig?)
+  @objc(setRequestValidationSalt:) public static func setRequestValidationSalt(_ salt: Swift::String?)
+  @objc(setHostApplicationType:) public static func setHostApplicationType(_ type: SyneriseSDK::HostApplicationType)
+  @objc(setHostApplicationSDKPluginVersion:) public static func setHostApplicationSDKPluginVersion(_ version: Swift::String)
+  @objc(setDebugModeEnabled:) public static func setDebugModeEnabled(_ enabled: Swift::Bool)
+  @objc(setCrashHandlingEnabled:) public static func setCrashHandlingEnabled(_ enabled: Swift::Bool)
+  @available(iOS 10.0, *)
+  @objc(setNotificationCategories:) public static func setNotificationCategories(_ notificationCategories: Swift::Set<UserNotifications::UNNotificationCategory>)
+  @objc(setBackgroundTaskIdentifiers:) public static func setBackgroundTaskIdentifiers(_ identifiers: [Swift::String])
+  @objc(setMainBackgroundTaskIdentifier:) public static func setMainBackgroundTaskIdentifier(_ identifier: Swift::String)
+  @objc(setRequestRetryBackgroundTaskIdentifier:) public static func setRequestRetryBackgroundTaskIdentifier(_ identifier: Swift::String)
+  @objc(isSyneriseNotification:) public static func isSyneriseNotification(_ userInfo: [Swift::AnyHashable : Any]) -> Swift::Bool
+  @objc(isSyneriseSimplePush:) public static func isSyneriseSimplePush(_ userInfo: [Swift::AnyHashable : Any]) -> Swift::Bool
+  @objc(isSyneriseSilentCommand:) public static func isSyneriseSilentCommand(_ userInfo: [Swift::AnyHashable : Any]) -> Swift::Bool
+  @objc(isSyneriseSilentSDKCommand:) public static func isSyneriseSilentSDKCommand(_ userInfo: [Swift::AnyHashable : Any]) -> Swift::Bool
+  @objc(isNotificationEncrypted:) public static func isNotificationEncrypted(_ userInfo: [Swift::AnyHashable : Any]) -> Swift::Bool
+  @objc(decryptNotification:) public static func decryptNotification(_ userInfo: [Swift::AnyHashable : Any]) -> [Swift::AnyHashable : Any]?
+  @objc(handleNotification:) public static func handleNotification(_ userInfo: [Swift::AnyHashable : Any])
+  @objc(handleNotification:actionIdentifier:) public static func handleNotification(_ userInfo: [Swift::AnyHashable : Any], actionIdentifier: Swift::String)
+  @objc deinit
+  @objc override dynamic public init()
+}
+@objc(SNRNotificationInfoRepresentable) public protocol NotificationInfoRepresentable {
+  @objc func toNotificationInfo() -> SyneriseSDK::NotificationInfo?
+}
+@_hasMissingDesignatedInitializers @objc(SNRNotificationInfo) public class NotificationInfo : SyneriseSDK::BaseModel {
+  @objc final public let campaignHashId: Swift::String
+  @objc final public let campaignTitle: Swift::String
+  @objc final public let payload: [Swift::AnyHashable : Any]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRProductAddedToFavoritesEvent) final public class ProductAddedToFavoritesEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@objc(SNRTokenOrigin) public enum TokenOrigin : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRTokenOriginUnknown) case unknown = 0
+  @objc(SNRTokenOriginIncognito) case incognito
+  @objc(SNRTokenOriginAnonymous) case anonymous
+  @objc(SNRTokenOriginSynerise) case synerise
+  @objc(SNRTokenOriginSimpleAuth) case simpleAuth
+  @objc(SNRTokenOriginFacebook) case facebook
+  @objc(SNRTokenOriginOAuth) case oauth
+  @objc(SNRTokenOriginApple) case apple
+  @objc(SNRTokenOriginGoogle) case google
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::TokenOrigin
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRAssignVoucherResponse) public class AssignVoucherResponse : SyneriseSDK::BaseModel {
+  @objc final public let message: Swift::String
+  @objc final public let assignVoucherData: SyneriseSDK::AssignVoucherData
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRDocument) public class Document : SyneriseSDK::BaseModel {
+  @objc final public let uuid: Swift::String
+  @objc final public let slug: Swift::String
+  @objc final public let schema: Swift::String
+  @objc final public let content: [Swift::String : Any]?
+  @objc deinit
+}
+@objc(SNRClientStateDelegate) public protocol ClientStateDelegate {
+  @objc optional func snr_clientIsSignedIn()
+  @objc optional func snr_clientIsSignedOut(reason: SyneriseSDK::ClientSessionEndReason)
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRClient) final public class Client : ObjectiveC::NSObject {
+  @objc deinit
+  @objc public static func setClientStateDelegate(_ delegate: (any SyneriseSDK::ClientStateDelegate)?)
+  @objc(registerAccount:success:failure:) public static func registerAccount(context: SyneriseSDK::ClientRegisterAccountContext, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(requestAccountActivationWithEmail:success:failure:) public static func requestAccountActivation(email: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(confirmAccountActivationByToken:success:failure:) public static func confirmAccountActivation(token: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(requestAccountActivationByPinWithEmail:success:failure:) public static func requestAccountActivationByPin(email: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(confirmAccountActivationByPin:email:success:failure:) public static func confirmAccountActivationByPin(pinCode: Swift::String, email: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(signInWithEmail:password:success:failure:) public static func signIn(email: Swift::String, password: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(signInConditionallyWithEmail:password:success:failure:) public static func signInConditionally(email: Swift::String, password: Swift::String, success: @escaping (SyneriseSDK::ClientConditionalAuthResult) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(authenticateWithToken:clientIdentityProvider:authID:context:success:failure:) public static func authenticate(token: Any, clientIdentityProvider: SyneriseSDK::ClientIdentityProvider, authID: Swift::String?, context: SyneriseSDK::ClientAuthenticationContext?, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(authenticateConditionallyWithToken:clientIdentityProvider:authID:context:success:failure:) public static func authenticateConditionally(token: Any, clientIdentityProvider: SyneriseSDK::ClientIdentityProvider, authID: Swift::String?, context: SyneriseSDK::ClientConditionalAuthenticationContext?, success: @escaping (SyneriseSDK::ClientConditionalAuthResult) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(authenticateWithTokenPayload:authID:success:failure:) public static func authenticate(tokenPayload: SyneriseSDK::TokenPayload, authID: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(simpleAuthentication:authID:success:failure:) public static func simpleAuthentication(data: SyneriseSDK::ClientSimpleAuthenticationData, authID: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(isSignedIn) public static func isSignedIn() -> Swift::Bool
+  @objc(isSignedInViaSimpleAuthentication) public static func isSignedInViaSimpleAuthentication() -> Swift::Bool
+  @objc(signOut) public static func signOut()
+  @objc(signOutWithMode:fromAllDevices:success:failure:) public static func signOut(mode: SyneriseSDK::ClientSignOutMode, fromAllDevices: Swift::Bool, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(refreshTokenWithSuccess:failure:) public static func refreshToken(success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(retrieveTokenWithSuccess:failure:) public static func retrieveToken(success: @escaping (SyneriseSDK::Token) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getUUID) public static func getUUID() -> Swift::String
+  @objc(getUUIDForAuthenticationWithAuthID:) public static func getUUIDForAuthentication(authID: Swift::String) -> Swift::String
+  @objc(regenerateUUID) public static func regenerateUUID() -> Swift::Bool
+  @objc(regenerateUUIDWithClientIdentifier:) public static func regenerateUUID(clientIdentifier: Swift::String?) -> Swift::Bool
+  @objc(destroySession) public static func destroySession()
+  @objc(getAccountWithSuccess:failure:) public static func getAccount(success: @escaping (SyneriseSDK::ClientAccountInformation) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getEventsWithApiQuery:success:failure:) public static func getEvents(apiQuery: SyneriseSDK::ClientEventsApiQuery?, success: @escaping ([SyneriseSDK::ClientEventData]) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(updateAccountBasicInformation:success:failure:) public static func updateAccountBasicInformation(context: SyneriseSDK::ClientUpdateAccountBasicInformationContext, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(updateAccount:success:failure:) public static func updateAccount(context: SyneriseSDK::ClientUpdateAccountContext, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(requestPasswordReset:success:failure:) public static func requestPasswordReset(context: SyneriseSDK::ClientPasswordResetRequestContext, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(confirmResetPassword:success:failure:) public static func confirmResetPassword(context: SyneriseSDK::ClientPasswordResetConfirmationContext, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(changePassword:oldPassword:success:failure:) public static func changePassword(password: Swift::String, oldPassword: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(requestEmailChange:password:externalToken:authID:success:failure:) public static func requestEmailChange(email: Swift::String, password: Swift::String?, externalToken: Any?, authID: Swift::String?, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(confirmEmailChange:newsletterAgreement:success:failure:) public static func confirmEmailChange(token: Swift::String, newsletterAgreement: Swift::Bool, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(requestPhoneUpdate:success:failure:) public static func requestPhoneUpdate(phone: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(confirmPhoneUpdate:confirmationCode:smsAgreement:success:failure:) public static func confirmPhoneUpdate(phone: Swift::String, confirmationCode: Swift::String, smsAgreement: Swift::Bool, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(deleteAccount:clientIdentityProvider:authID:success:failure:) public static func deleteAccount(clientAuthFactor: Any, clientIdentityProvider: SyneriseSDK::ClientIdentityProvider, authID: Swift::String?, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(recognizeAnonymousWithEmail:customIdentify:parameters:) public static func recognizeAnonymous(email: Swift::String?, customIdentify: Swift::String?, parameters: [Swift::String : Any]?)
+  @objc(registerForPush:success:failure:) public static func registerForPush(registrationToken: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(registerForPush:mobilePushAgreement:success:failure:) public static func registerForPush(registrationToken: Swift::String, mobilePushAgreement: Swift::Bool, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+}
+@_hasMissingDesignatedInitializers @objc(SNRCrashEvent) final public class CrashEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(setExceptionName:) final public func setExceptionName(_ exceptionName: Swift::String)
+  @objc(setExceptionReason:) final public func setExceptionReason(_ exceptionReason: Swift::String)
+  @objc(setExceptionStacktrace:) final public func setExceptionStacktrace(_ exceptionStacktrace: Swift::String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRRecommendationResponseExtras) public class RecommendationResponseExtras : SyneriseSDK::BaseModel {
+  @objc final public let contextItems: [SyneriseSDK::Recommendation]
+  @objc final public let correlationId: Swift::String
+  @objc final public let slots: [SyneriseSDK::RecommendationResponseExtrasSlot]
+  @objc deinit
+}
+@objc(SNRUnitPrice) public class UnitPrice : ObjectiveC::NSObject, Foundation::NSCopying {
+  @objc public init(amount: Swift::Float)
+  @objc public init(amount: Swift::Float, locale: Foundation::Locale)
+  @objc public func copy(with zone: ObjectiveC::NSZone? = nil) -> Any
+  @objc public func toDictionary() -> [Swift::String : Any]
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNREvent) open class Event : ObjectiveC::NSObject, Foundation::NSCopying {
+  @objc public var _label: Swift::String {
+    @objc get
+  }
+  @objc public var _action: Swift::String {
+    @objc get
+  }
+  @objc public var parameters: [Swift::String : Any]? {
+    @objc get
+  }
+  @objc(initWithLabel:) public init(label: Swift::String)
+  @objc(initWithLabel:andParams:) public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc public func copy(with zone: ObjectiveC::NSZone? = nil) -> Any
+  @objc public func _setParam(_ param: Any?, forKey key: Swift::String)
+  @objc deinit
+}
+public typealias SNRSyneriseApiUrl = Swift::String
+public enum SyneriseApiUrls {
+  public static let SYNERISE_AZ_API_URL: Swift::String
+  public static let SYNERISE_AZU_API_URL: Swift::String
+  public static let SYNERISE_GEB_API_URL: Swift::String
+}
+@_inheritsConvenienceInitializers @objc(_SNR_PriceFormatter) final public class _SNR_PriceFormatter : ObjectiveC::NSObject {
+  @objc(setGroupingSeparator:) final public func setGroupingSeparator(_ groupingSeparator: Swift::String?)
+  @objc(setDecimalSeparator:) final public func setDecimalSeparator(_ decimalSeparator: Swift::String?)
+  @objc(stringFromNumber:) final public func string(from number: Foundation::NSNumber) -> Swift::String?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc(SNRRecommendationApiQuery) public class RecommendationApiQuery : ObjectiveC::NSObject {
+  @objc final public let slug: Swift::String
+  @objc public var productID: Swift::String?
+  @objc public var productIDs: [Swift::String]?
+  @objc public var itemsExcluded: [Swift::String]?
+  @objc public var additionalFilters: Swift::String?
+  @objc public var filtersJoiner: SyneriseSDK::RecommendationFiltersJoinerRule
+  @objc public var additionalElasticFilters: Swift::String?
+  @objc public var elasticFiltersJoiner: SyneriseSDK::RecommendationFiltersJoinerRule
+  @objc public var displayAttribute: [Swift::String]?
+  @objc public var includeContextItems: Swift::Bool
+  @objc(initWithSlug:) public init(slug: Swift::String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotionDiscountStep) public class PromotionDiscountStep : SyneriseSDK::BaseModel {
+  @objc final public let discountValue: Foundation::NSNumber
+  @objc final public let usageThreshold: Foundation::NSNumber
+  @objc deinit
+}
+@objc(SNRClientIdentityProvider) public enum ClientIdentityProvider : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRClientIdentityProviderSynerise) case synerise
+  @objc(SNRClientIdentityProviderOAuth) case oauth
+  @objc(SNRClientIdentityProviderFacebook) case facebook
+  @objc(SNRClientIdentityProviderApple) case apple
+  @objc(SNRClientIdentityProviderGoogle) case google
+  @objc(SNRClientIdentityProviderUnknown) case unknown
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRTokenPayload) public class TokenPayload : ObjectiveC::NSObject {
+  @objc final public let tokenString: Swift::String
+  @objc final public let expirationDate: Foundation::Date
+  @objc final public let creationDate: Foundation::Date
+  @objc final public let rlm: Swift::String
+  @objc final public let origin: SyneriseSDK::TokenOrigin
+  @objc final public let uuid: Swift::String
+  @objc final public let clientId: Swift::String
+  @objc public var customId: Swift::String?
+  @objc(initWithTokenString:expirationDate:creationDate:rlm:origin:uuid:clientId:customId:) public init(tokenString: Swift::String, expirationDate: Foundation::Date, creationDate: Foundation::Date, rlm: Swift::String, origin: SyneriseSDK::TokenOrigin, uuid: Swift::String, clientId: Swift::String, customId: Swift::String? = nil)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRSearchedEvent) final public class SearchedEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@objc(SNRTrackerDelegate) public protocol TrackerDelegate {
+  @objc optional func snr_locationUpdateRequired()
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRTracker) final public class Tracker : ObjectiveC::NSObject {
+  @objc deinit
+  @objc(setDelegate:) public static func setDelegate(_ delegate: (any SyneriseSDK::TrackerDelegate)?)
+  @objc(setCustomIdentifier:) public static func setCustomIdentifier(_ customIdentifier: Swift::String?)
+  @objc(setCustomEmail:) public static func setCustomEmail(_ customEmail: Swift::String?)
+  @objc(send:) public static func send(_ event: SyneriseSDK::Event)
+  @objc(flushEventsWithCompletionHandler:) public static func flushEvents(completionHandler: (() -> Swift::Void)? = nil)
+}
+public let SDK_UNKNOWN_VERSION: Swift::String
+@_hasMissingDesignatedInitializers @objc(SNRAppearedInLocationEvent) public class AppearedInLocationEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithLabel:andLocation:) convenience public init(label: Swift::String, location: _LocationEssentials::CLLocation)
+  @objc(initWithLabel:andLocation:andParams:) public init(label: Swift::String, location: _LocationEssentials::CLLocation, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+public typealias SNRPromotionSortingKey = Swift::String
+public enum PromotionSortingKey {
+  public static let expireAt: Swift::String
+  public static let createdAt: Swift::String
+  public static let lastingAt: Swift::String
+  public static let requireRedeemedPoints: Swift::String
+  public static let updatedAt: Swift::String
+  public static let type: Swift::String
+  public static let priority: Swift::String
+}
+public typealias SNRApiQuerySortingOrderString = Swift::String
+public enum SyneriseApiQuerySortingOrderString {
+  public static let asc: Swift::String
+  public static let desc: Swift::String
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotion) public class Promotion : SyneriseSDK::BaseModel {
+  @objc final public let uuid: Swift::String
+  @objc final public let code: Swift::String
+  @objc final public let status: SyneriseSDK::PromotionStatus
+  @objc final public let type: SyneriseSDK::PromotionType
+  @objc final public let details: SyneriseSDK::PromotionDetails?
+  @objc final public let redeemLimitPerClient: Foundation::NSNumber?
+  @objc final public let redeemQuantityPerActivation: Foundation::NSNumber?
+  @objc final public let currentRedeemedQuantity: Foundation::NSNumber?
+  @objc final public let currentRedeemLimit: Foundation::NSNumber?
+  @objc final public let activationCounter: Foundation::NSNumber?
+  @objc final public let possibleRedeems: Foundation::NSNumber?
+  @objc final public let requireRedeemedPoints: Foundation::NSNumber?
+  @objc final public let discountType: SyneriseSDK::PromotionDiscountType
+  @objc final public let discountValue: Foundation::NSNumber
+  @objc final public let discountMode: SyneriseSDK::PromotionDiscountMode
+  @objc final public let discountModeDetails: SyneriseSDK::PromotionDiscountModeDetails?
+  @objc final public let priority: Foundation::NSNumber
+  @objc final public let price: Foundation::NSNumber
+  @objc final public let itemScope: SyneriseSDK::PromotionItemScope
+  @objc final public let minBasketValue: Foundation::NSNumber?
+  @objc final public let maxBasketValue: Foundation::NSNumber?
+  @objc final public let vouchers: [SyneriseSDK::PromotionVoucherData]?
+  @objc final public let name: Swift::String
+  @objc final public let headline: Swift::String?
+  @objc final public let descriptionText: Swift::String?
+  @objc final public let images: [SyneriseSDK::PromotionImage]?
+  @objc final public let startAt: Foundation::Date?
+  @objc final public let expireAt: Foundation::Date?
+  @objc final public let lastingAt: Foundation::Date?
+  @objc final public let lastingTime: Foundation::NSNumber?
+  @objc final public let displayFrom: Swift::String?
+  @objc final public let displayTo: Swift::String?
+  @objc final public let catalogIndexItems: [Swift::String]?
+  @objc final public let params: [Swift::String : Any]?
+  @objc final public let tags: [Swift::String]?
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotionImage) public class PromotionImage : SyneriseSDK::BaseModel {
+  @objc final public let url: Swift::String
+  @objc final public let type: SyneriseSDK::PromotionImageType
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRLoggedInEvent) final public class LoggedInEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRRecommendationResponse) public class RecommendationResponse : SyneriseSDK::BaseModel {
+  @objc final public let name: Swift::String
+  @objc final public let campaignHash: Swift::String
+  @objc final public let campaignID: Swift::String
+  @objc final public let correlationID: Swift::String
+  @objc final public let schema: Swift::String
+  @objc final public let slug: Swift::String
+  @objc final public let UUID: Swift::String
+  @objc final public let extras: SyneriseSDK::RecommendationResponseExtras
+  @objc final public let items: [SyneriseSDK::Recommendation]
+  @objc deinit
+}
+@objc(SNRPushNotificationsRegistrationOrigin) public enum PushNotificationsRegistrationOrigin : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRPushNotificationsRegistrationOriginAppStarted) case appStarted = 0
+  @objc(SNRPushNotificationsRegistrationOriginClientContextChange) case clientContextChange = 1
+  @objc(SNRPushNotificationsRegistrationOriginSecurityReason) case securityReason = 2
+  @objc(SNRPushNotificationsRegistrationOriginPeriodicJob) case periodicJob = 3
+  @objc(SNRPushNotificationsRegistrationOriginRequestRetry) case requestRetry = 4
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc(_SNR_ImageProvider) public class _SNR_ImageProvider : ObjectiveC::NSObject {
+  @objc(sharedInstance) public static let shared: SyneriseSDK::_SNR_ImageProvider
+  @objc(getCachedImageForURL:) public func getCachedImage(for url: Foundation::URL) -> UIKit::UIImage?
+  @objc(downloadImageSynchronouslyFromURL:) public func downloadImageSynchronously(from url: Foundation::URL) -> UIKit::UIImage?
+  @objc(downloadAndCacheImageSynchronouslyFromURL:) public func downloadAndCacheImageSynchronously(from url: Foundation::URL) -> Swift::Bool
+  @objc(downloadImageAsynchronouslyFromURL:completionBlock:) public func downloadImageAsynchronously(from url: Foundation::URL, completion: @escaping (UIKit::UIImage?, (any Swift::Error)?) -> Swift::Void)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc(SNRSyneriseSource) public enum SyneriseSource : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRSyneriseSourceSimplePush) case simplePush
+  @objc(SNRSyneriseSourceInAppMessage) case inAppMessage
+  @objc(SNRSyneriseSourceInlineInAppMessage) case inlineInAppMessage
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRRecommendationEvent) public class RecommendationEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRApiErrorCause) public class SNRApiErrorCause : ObjectiveC::NSObject {
+  @objc public var field: Swift::String?
+  @objc public var message: Swift::String?
+  @objc public var code: Swift::Int
+  @objc public var rejectedValue: Swift::String?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRClientAccountInformation) public class ClientAccountInformation : SyneriseSDK::BaseModel, Foundation::NSSecureCoding {
+  @objc final public let clientId: Swift::Int
+  @objc final public let email: Swift::String
+  @objc final public let customId: Swift::String?
+  @objc final public let uuid: Swift::String
+  @objc final public let firstName: Swift::String?
+  @objc final public let lastName: Swift::String?
+  @objc final public let displayName: Swift::String?
+  @objc final public let phone: Swift::String?
+  @objc final public let sex: SyneriseSDK::ClientSex
+  @objc final public let birthDate: Swift::String?
+  @objc final public let avatarUrl: Swift::String?
+  @objc public var company: Swift::String?
+  @objc public var address: Swift::String?
+  @objc public var city: Swift::String?
+  @objc public var province: Swift::String?
+  @objc public var zipCode: Swift::String?
+  @objc public var countryCode: Swift::String?
+  @available(*, deprecated, message: "Don't use the values from this field. The last activity calculation mechanism is disabled and the value is always the profile's creation date.")
+  @objc final public let lastActivityDate: Foundation::Date?
+  @objc final public let anonymous: Swift::Bool
+  @objc final public let agreements: SyneriseSDK::ClientAgreements
+  @objc final public let attributes: [Swift::String : Any]?
+  @objc final public let tags: [Swift::String]?
+  @objc public static var supportsSecureCoding: Swift::Bool {
+    @objc get
+  }
+  @objc required public init?(coder: Foundation::NSCoder)
+  @objc public func encode(with coder: Foundation::NSCoder)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRClientEventData) public class ClientEventData : SyneriseSDK::BaseModel {
+  @objc final public let time: Swift::String
+  @objc final public let label: Swift::String
+  @objc final public let action: Swift::String
+  @objc final public let client: [Swift::String : Any]
+  @objc final public let params: [Swift::String : Any]
+  @objc(getClientID) public func getClientID() -> Swift::Int
+  @objc(getClientUUIDString) public func getClientUUIDString() -> Swift::String?
+  @objc(getClientEmail) public func getClientEmail() -> Swift::String?
+  @objc deinit
+}
+@objc(SNRClientSex) public enum ClientSex : Swift::Int {
+  @objc(SNRClientSexNotSpecified) case notSpecified = 0
+  @objc(SNRClientSexMale) case male
+  @objc(SNRClientSexFemale) case female
+  @objc(SNRClientSexOther) case other
+  public static func fromString(_ string: Swift::String) -> SyneriseSDK::ClientSex
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(SNRClientConditionalAuthStatus) public enum ClientConditionalAuthStatus : Swift::Int {
+  @objc(SNRClientConditionalAuthStatusSuccess) case success
+  @objc(SNRClientConditionalAuthStatusUnauthorized) case unauthorized
+  @objc(SNRClientConditionalAuthStatusActivationRequired) case activationRequired
+  @objc(SNRClientConditionalAuthStatusRegistrationRequired) case registrationRequired
+  @objc(SNRClientConditionalAuthStatusApprovalRequired) case approvalRequired
+  @objc(SNRClientConditionalAuthStatusTermsAcceptanceRequired) case termsAcceptanceRequired
+  @objc(SNRClientConditionalAuthStatusMFARequired) case mfaRequired
+  @objc(SNRClientConditionalAuthStatusUnknown) case unknown
+  public static func fromString(_ string: Swift::String) -> SyneriseSDK::ClientConditionalAuthStatus
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRClientAgreements) public class ClientAgreements : SyneriseSDK::BaseModel, Foundation::NSSecureCoding, Foundation::NSCopying {
+  @objc public var email: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var sms: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var push: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var bluetooth: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var rfid: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var wifi: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc override dynamic public init()
+  @objc public static var supportsSecureCoding: Swift::Bool {
+    @objc get
+  }
+  @objc required public init?(coder: Foundation::NSCoder)
+  @objc public func encode(with coder: Foundation::NSCoder)
+  @objc public func copy(with zone: ObjectiveC::NSZone? = nil) -> Any
+  @objc override dynamic public func isEqual(_ object: Any?) -> Swift::Bool
+  @objc override dynamic public var hash: Swift::Int {
+    @objc get
+  }
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRClientConditionalAuthResult) public class ClientConditionalAuthResult : SyneriseSDK::BaseModel {
+  @objc final public let status: SyneriseSDK::ClientConditionalAuthStatus
+  @objc final public let conditions: [Any]?
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotionDetails) public class PromotionDetails : SyneriseSDK::BaseModel {
+  @objc final public let discountType: SyneriseSDK::PromotionDiscountTypeDetails
+  @objc deinit
+}
+public enum SNRErrorUserInfoKey {
+}
+@_hasMissingDesignatedInitializers @objc(SNRSharedEvent) final public class SharedEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+public let SNRCarouselContentExtensionViewControllerCategoryIdentifier: Swift::String
+public let SNRCarouselContentExtensionViewControllerPreviousItemIdentifier: Swift::String
+public let SNRCarouselContentExtensionViewControllerNextItemIdentifier: Swift::String
+public let SNRCarouselContentExtensionViewControllerChooseItemIdentifier: Swift::String
+@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency open class CarouselContentExtensionViewController : UIKit::UIViewController, UIKit::UICollectionViewDataSource, UIKit::UICollectionViewDelegateFlowLayout {
+  @_Concurrency::MainActor @preconcurrency public var imageContentMode: UIKit::UIView.UIKit::ContentMode
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func loadView()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency public func setDebugModeEnabled(_ enabled: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency public func setSyneriseNotification(_ notification: UserNotifications::UNNotification)
+  @_Concurrency::MainActor @preconcurrency public func setSyneriseNotificationResponse(_ response: UserNotifications::UNNotificationResponse, completionHandler: @escaping (UserNotificationsUI::UNNotificationContentExtensionResponseOption) -> Swift::Void)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift::String?, bundle nibBundleOrNil: Foundation::Bundle?)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @objc deinit
+}
+extension SyneriseSDK::CarouselContentExtensionViewController : UIKit::UICollectionViewDelegate {
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func numberOfSections(in collectionView: UIKit::UICollectionView) -> Swift::Int
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, numberOfItemsInSection section: Swift::Int) -> Swift::Int
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, layout collectionViewLayout: UIKit::UICollectionViewLayout, minimumLineSpacingForSectionAt section: Swift::Int) -> CoreFoundation::CGFloat
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, layout collectionViewLayout: UIKit::UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Swift::Int) -> CoreFoundation::CGFloat
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, layout collectionViewLayout: UIKit::UICollectionViewLayout, insetForSectionAt section: Swift::Int) -> UIKit::UIEdgeInsets
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, layout collectionViewLayout: UIKit::UICollectionViewLayout, sizeForItemAt indexPath: Foundation::IndexPath) -> CoreFoundation::CGSize
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, cellForItemAt indexPath: Foundation::IndexPath) -> UIKit::UICollectionViewCell
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func scrollViewDidEndScrollingAnimation(_ scrollView: UIKit::UIScrollView)
+}
+public let SNRSingleMediaContentExtensionViewControllerCategoryIdentifier: Swift::String
+@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency open class SingleMediaContentExtensionViewController : UIKit::UIViewController {
+  @_Concurrency::MainActor @preconcurrency public var contentViewIsScrollable: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var imageContentMode: UIKit::UIView.UIKit::ContentMode
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func loadView()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic open func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency public func setDebugModeEnabled(_ enabled: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency public func setSyneriseNotification(_ notification: UserNotifications::UNNotification)
+  @_Concurrency::MainActor @preconcurrency public func setSyneriseNotificationResponse(_ response: UserNotifications::UNNotificationResponse, completionHandler: @escaping (UserNotificationsUI::UNNotificationContentExtensionResponseOption) -> Swift::Void)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(nibName nibNameOrNil: Swift::String?, bundle nibBundleOrNil: Foundation::Bundle?)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRClientUpdateAccountContext) public class ClientUpdateAccountContext : SyneriseSDK::BaseModel {
+  @objc public var email: Swift::String?
+  @objc public var customId: Swift::String?
+  @objc public var uuid: Swift::String?
+  @objc public var firstName: Swift::String?
+  @objc public var lastName: Swift::String?
+  @objc public var displayName: Swift::String?
+  @objc public var phone: Swift::String?
+  @objc public var sex: SyneriseSDK::ClientSex {
+    @objc get
+    @objc set
+  }
+  @objc public var birthDate: Swift::String?
+  @objc public var avatarUrl: Swift::String?
+  @objc public var company: Swift::String?
+  @objc public var address: Swift::String?
+  @objc public var city: Swift::String?
+  @objc public var province: Swift::String?
+  @objc public var zipCode: Swift::String?
+  @objc public var countryCode: Swift::String?
+  @objc public var agreements: SyneriseSDK::ClientAgreements?
+  @objc public var attributes: [Swift::String : Any]? {
+    @objc get
+    @objc set
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRClientConditionalAuthenticationContext) public class ClientConditionalAuthenticationContext : SyneriseSDK::BaseModel {
+  @objc public var agreements: SyneriseSDK::ClientAgreements?
+  @objc public var attributes: [Swift::String : Any]?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc(SNRClientPasswordResetConfirmationContext) public class ClientPasswordResetConfirmationContext : SyneriseSDK::BaseModel {
+  @objc final public let password: Swift::String
+  @objc final public let token: Swift::String
+  @objc(initWithPassword:andToken:) public init(password: Swift::String, token: Swift::String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRClientAuthenticationContext) public class ClientAuthenticationContext : SyneriseSDK::BaseModel {
+  @objc public var agreements: SyneriseSDK::ClientAgreements?
+  @objc public var attributes: [Swift::String : Any]?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc(SNRClientPasswordResetRequestContext) public class ClientPasswordResetRequestContext : SyneriseSDK::BaseModel {
+  @objc final public let email: Swift::String
+  @objc(initWithEmail:) public init(email: Swift::String)
+  @objc deinit
+}
+@objc(SNRClientRegisterAccountContext) public class ClientRegisterAccountContext : SyneriseSDK::BaseModel {
+  @objc final public let email: Swift::String
+  @objc final public let password: Swift::String
+  @objc public var customId: Swift::String?
+  @objc public var firstName: Swift::String?
+  @objc public var lastName: Swift::String?
+  @objc public var phone: Swift::String?
+  @objc public var sex: SyneriseSDK::ClientSex {
+    @objc get
+    @objc set
+  }
+  @objc public var company: Swift::String?
+  @objc public var address: Swift::String?
+  @objc public var city: Swift::String?
+  @objc public var province: Swift::String?
+  @objc public var zipCode: Swift::String?
+  @objc public var countryCode: Swift::String?
+  @objc public var agreements: SyneriseSDK::ClientAgreements?
+  @objc public var attributes: [Swift::String : Any]?
+  @objc(initWithEmail:andPassword:) public init(email: Swift::String, password: Swift::String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRClientUpdateAccountBasicInformationContext) public class ClientUpdateAccountBasicInformationContext : SyneriseSDK::BaseModel {
+  @objc public var firstName: Swift::String?
+  @objc public var lastName: Swift::String?
+  @objc public var displayName: Swift::String?
+  @objc public var phone: Swift::String?
+  @objc public var sex: SyneriseSDK::ClientSex {
+    @objc get
+    @objc set
+  }
+  @objc public var birthDate: Swift::String?
+  @objc public var avatarUrl: Swift::String?
+  @objc public var company: Swift::String?
+  @objc public var address: Swift::String?
+  @objc public var city: Swift::String?
+  @objc public var province: Swift::String?
+  @objc public var zipCode: Swift::String?
+  @objc public var countryCode: Swift::String?
+  @objc public var agreements: SyneriseSDK::ClientAgreements?
+  @objc public var attributes: [Swift::String : Any]? {
+    @objc get
+    @objc set
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRClientSimpleAuthenticationData) public class ClientSimpleAuthenticationData : SyneriseSDK::BaseModel {
+  @objc public var email: Swift::String? {
+    @objc get
+    @objc set
+  }
+  @objc public var customId: Swift::String?
+  @objc public var uuid: Swift::String? {
+    @objc get
+    @objc set
+  }
+  @objc public var firstName: Swift::String?
+  @objc public var lastName: Swift::String?
+  @objc public var displayName: Swift::String?
+  @objc public var phone: Swift::String?
+  @objc public var sex: SyneriseSDK::ClientSex {
+    @objc get
+    @objc set
+  }
+  @objc public var birthDate: Swift::String?
+  @objc public var avatarUrl: Swift::String?
+  @objc public var company: Swift::String?
+  @objc public var address: Swift::String?
+  @objc public var city: Swift::String?
+  @objc public var province: Swift::String?
+  @objc public var zipCode: Swift::String?
+  @objc public var countryCode: Swift::String?
+  @objc public var agreements: SyneriseSDK::ClientAgreements?
+  @objc public var attributes: [Swift::String : Any]? {
+    @objc get
+    @objc set
+  }
+  @objc public var tags: [Swift::String]?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc(SNRApiErrorType) public enum SNRApiErrorType : Swift::Int {
+  @objc(SNRApiErrorTypeUnknown) case unknown
+  @objc(SNRApiErrorTypeNetwork) case network
+  @objc(SNRApiErrorTypeUnauthorizedSession) case unauthorizedSession
+  @objc(SNRApiErrorTypeHttp) case http
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(SNRApiErrorHttpErrorCategory) public enum SNRApiErrorHttpErrorCategory : Swift::Int {
+  @objc(SNRApiErrorHttpErrorCategoryBadRequest) case badRequest
+  @objc(SNRApiErrorHttpErrorCategoryUnauthorized) case unauthorized
+  @objc(SNRApiErrorHttpErrorCategoryForbidden) case forbidden
+  @objc(SNRApiErrorHttpErrorCategoryNotFound) case notFound
+  @objc(SNRApiErrorHttpErrorCategoryRangeNotSatisfable) case rangeNotSatisfable
+  @objc(SNRApiErrorHttpErrorCategoryServerError) case serverError
+  @objc(SNRApiErrorHttpErrorCategoryUnknown) case unknown
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRApiError) public class SNRApiError : SyneriseSDK::SNRError, @unchecked Swift::Sendable {
+  @objc final public let errorBody: SyneriseSDK::SNRApiErrorBody?
+  @objc public var isBackgroundRetryScheduled: Swift::Bool {
+    get
+  }
+  @objc public var errorType: SyneriseSDK::SNRApiErrorType {
+    @objc get
+  }
+  @objc public var httpCode: Swift::Int {
+    @objc get
+  }
+  @objc public var httpErrorCategory: SyneriseSDK::SNRApiErrorHttpErrorCategory {
+    @objc get
+  }
+  @objc(initWithDomain:code:errorBody:userInfo:) public init(domain: Foundation::NSErrorDomain, code: Swift::Int, errorBody: SyneriseSDK::SNRApiErrorBody? = nil, userInfo: [Swift::String : Any]? = nil)
+  @objc override dynamic public init(domain: Swift::String, code: Swift::Int, userInfo: [Swift::String : Any]?)
+  @objc deinit
+}
+@objc(SNRPromotionActivationOptions) public class PromotionActivationOptions : ObjectiveC::NSObject {
+  @objc public var pointsToUse: Swift::Int {
+    @objc get
+    @objc set
+  }
+  @objc(initWithIdentifier:) public init(identifier: SyneriseSDK::PromotionIdentifier)
+  @objc deinit
+}
+@objc(SNRErrorCode) public enum SNRErrorCode : Swift::Int {
+  @objc(SNRErrorCodeUnknownError) case unknownError = -101
+  @objc(SNRErrorCodeInvalidArgument) case invalidArgument = 3050
+  @objc(SNRErrorCodeInternalInconsistency) case internalInconsistency = 3060
+  @objc(SNRErrorCodeInvalidImageResources) case invalidImageResources = 3090
+  @objc(SNRErrorCodeImageNotDownloaded) case imageNotDownloaded = 3110
+  @objc(SNRErrorCodeWebViewNotPreloaded) case webViewNotPreloaded = 3130
+  @objc(SNRErrorCodeCryptoFailedError) case cryptoFailedError = 3610
+  @objc(SNRErrorCodeMigrationError) case migrationError = 3710
+  @objc(SNRErrorCodeContentWidgetError) case contentWidgetError = 3810
+  @objc(SNRErrorCodeNotificationServiceExtensionError) case notificationServiceExtensionError = 3910
+  @objc(SNRErrorCodeObjectConsistencyError) case objectConsistencyError = 4010
+  @objc(SNRErrorCodeUnknownApiError) case unknownApiError = -102
+  @objc(SNRErrorCodeModuleNotReadyApiError) case moduleNotReadyApiError = -110
+  @objc(SNRErrorCodeNetworkApiError) case networkApiError = -105
+  @objc(SNRErrorCodeInvalidRequestApiError) case invalidRequestApiError = -103
+  @objc(SNRErrorCodeInvalidRequestSessionApiError) case invalidRequestSessionApiError = -104
+  @objc(SNRErrorCodeInvalidResponseApiError) case invalidResponseApiError = -106
+  @objc(SNRErrorCodeInvalidEtagCacheResponseApiError) case invalidEtagCacheResponseApiError = -107
+  @objc(SNRErrorCodeRequestBlockedByCircuitBreakerApiError) case requestBlockedByCircuitBreakerApiError = -108
+  @objc(SNRErrorCodeRequestBlockedByIncognitoModeApiError) case requestBlockedByIncognitoModeApiError = -109
+  @objc(SNRErrorCodeClientSessionUnauthorizedApiError) case clientSessionUnauthorizedApiError = 3200
+  @objc(SNRErrorCodeClientSessionExpiredApiError) case clientSessionExpiredApiError = 3210
+  @objc(SNRErrorCodeClientSessionAlreadySignedOutApiError) case clientSessionAlreadySignedOutApiError = 3220
+  @objc(SNRErrorCodeJWTValidationFailedApiError) case JWTValidationFailedApiError = 3300
+  @objc(SNRErrorCodeJWTProcessingFailedApiError) case JWTProcessingFailedApiError = 3310
+  @objc(SNRErrorCodeMissingPublicKeyApiError) case missingPublicKeyApiError = 3320
+  @objc(SNRErrorCodeInAppNoDefinitionsError) case inAppNoDefinitionsError = 4110
+  @objc(SNRErrorCodeInAppNoDefinitionsForTriggerTypeError) case inAppNoDefinitionsForTriggerTypeError = 4115
+  @objc(SNRErrorCodeInAppEventVerificationError) case inAppEventVerificationError = 4120
+  @objc(SNRErrorCodeInAppScheduleVerificationError) case inAppScheduleVerificationError = 4130
+  @objc(SNRErrorCodeInAppCappingLimitReachedError) case inAppCappingLimitReachedError = 4140
+  @objc(SNRErrorCodeInAppControlGroupError) case inAppControlGroupError = 4141
+  @objc(SNRErrorCodeInAppGlobalControlGroupError) case inAppGlobalControlGroupError = 4142
+  @objc(SNRErrorCodeInAppRenderingVariantError) case inAppRenderingVariantError = 4150
+  @objc(SNRErrorCodeInAppLowPriorityError) case inAppLowPriorityError = 4151
+  @objc(SNRErrorCodeInAppUnknownError) case inAppUnknownError = 4160
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc(SNRCacheManager) final public class CacheManager : ObjectiveC::NSObject {
+  @objc public static func get(_ aClass: Swift::AnyClass) -> Swift::AnyObject?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public protocol SNRSwiftCommandProxyProtocol {
+  @objc init()
+  @objc func execute(command: Swift::String, args: [Swift::String : Any]?)
+  @objc func getValue(command: Swift::String, args: [Swift::String : Any]?) -> Any?
+  @objc func getValueForKey(_ key: Swift::String) -> Any?
+}
+@_hasMissingDesignatedInitializers @objc(SNRScreenView) public class ScreenView : SyneriseSDK::BaseModel, SyneriseSDK::HasResponseRawData {
+  @objc final public let identifier: Swift::String
+  @objc final public let name: Swift::String
+  @objc final public let hashString: Swift::String
+  @objc final public let path: Swift::String
+  @objc final public let priority: Swift::Int
+  @objc final public let audience: SyneriseSDK::ScreenViewAudienceInfo?
+  @objc final public let data: Any?
+  @objc final public let createdAt: Foundation::Date
+  @objc final public let updatedAt: Foundation::Date
+  @objc public var responseRawData: SyneriseSDK::ResponseRawData?
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRVoucherCodesData) public class VoucherCodesData : SyneriseSDK::BaseModel {
+  @objc final public let code: Swift::String
+  @objc final public let status: SyneriseSDK::VoucherCodeStatus
+  @objc final public let clientId: Swift::Int
+  @objc final public let clientUuid: Swift::String?
+  @objc final public let poolUuid: Swift::String
+  @objc final public let expireIn: Foundation::Date?
+  @objc final public let redeemAt: Foundation::Date?
+  @objc final public let assignedAt: Foundation::Date?
+  @objc final public let createdAt: Foundation::Date
+  @objc final public let updatedAt: Foundation::Date
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRLoggedOutEvent) final public class LoggedOutEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@objc(SNRHasResponseRawData) public protocol HasResponseRawData {
+  @objc var responseRawData: SyneriseSDK::ResponseRawData? { get set }
+}
+@_hasMissingDesignatedInitializers @objc(SNRResponseRawData) public class ResponseRawData : ObjectiveC::NSObject {
+  @objc public var data: Foundation::Data
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRNotificationsSettings) public class NotificationsSettings : ObjectiveC::NSObject {
+  @objc public var enabled: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var disableInAppAlerts: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var encryption: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRPromotionsApiQuery) public class PromotionsApiQuery : ObjectiveC::NSObject {
+  @objc public var statuses: [SyneriseSDK::SNRPromotionStatusString]
+  @objc public var types: [SyneriseSDK::SNRPromotionTypeString]
+  @objc public var presentOnly: Swift::Bool
+  @objc public var checkGlobalActivationLimits: Swift::Bool
+  @objc public var sorting: [[SyneriseSDK::SNRPromotionSortingKey : SyneriseSDK::SNRApiQuerySortingOrderString]]?
+  @objc public var limit: Swift::Int
+  @objc public var page: Swift::Int
+  @objc public var includeVouchers: Swift::Bool
+  @objc public var includeMeta: Swift::Bool
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRPromotions) final public class Promotions : ObjectiveC::NSObject {
+  @objc(getPromotionsWithSuccess:failure:) public static func getPromotions(success: @escaping (SyneriseSDK::PromotionResponse) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getPromotionsWithApiQuery:success:failure:) public static func getPromotions(apiQuery: SyneriseSDK::PromotionsApiQuery, success: @escaping (SyneriseSDK::PromotionResponse) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getPromotionByUuid:success:failure:) public static func getPromotion(uuid: Swift::String, success: @escaping (SyneriseSDK::Promotion) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getPromotionByCode:success:failure:) public static func getPromotion(code: Swift::String, success: @escaping (SyneriseSDK::Promotion) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(activatePromotionByUuid:success:failure:) public static func activatePromotion(uuid: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(activatePromotionByCode:success:failure:) public static func activatePromotion(code: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(activatePromotionWithOptions:success:failure:) public static func activatePromotion(options: SyneriseSDK::PromotionActivationOptions, success: @escaping (SyneriseSDK::Promotion) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(activatePromotionsWithIdentifiers:success:failure:) public static func activatePromotions(identifiers: [SyneriseSDK::PromotionIdentifier], success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(deactivatePromotionByUuid:success:failure:) public static func deactivatePromotion(uuid: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(deactivatePromotionByCode:success:failure:) public static func deactivatePromotion(code: Swift::String, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(deactivatePromotionsWithIdentifiers:success:failure:) public static func deactivatePromotions(identifiers: [SyneriseSDK::PromotionIdentifier], success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getOrAssignVoucherWithPoolUUID:success:failure:) public static func getOrAssignVoucher(poolUUID: Swift::String, success: @escaping (SyneriseSDK::AssignVoucherResponse) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(assignVoucherCodeWithPoolUUID:success:failure:) public static func assignVoucherCode(poolUUID: Swift::String, success: @escaping (SyneriseSDK::AssignVoucherResponse) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getAssignedVoucherCodesWithSuccess:failure:) public static func getAssignedVoucherCodes(success: @escaping (SyneriseSDK::VoucherCodesResponse) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRInlineInAppSize) public class InlineInAppSize : SyneriseSDK::BaseModel {
+  @objc final public let widthPx: Swift::Int
+  @objc final public let heightPx: Swift::Int
+  @objc final public let widthPt: Swift::Double
+  @objc final public let heightPt: Swift::Double
+  @objc final public let widthScreenRatio: Swift::Double
+  @objc final public let heightScreenRatio: Swift::Double
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRInAppMessageData) public class InAppMessageData : SyneriseSDK::BaseModel {
+  @objc final public let campaignHash: Swift::String
+  @objc final public let variantIdentifier: Swift::String
+  @objc final public let additionalParameters: [Swift::String : Swift::String]?
+  @objc final public let isTest: Swift::Bool
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRInAppCustomMethodCompletion) final public class InAppCustomMethodCompletion : ObjectiveC::NSObject {
+  @objc final public func success(_ result: Any?)
+  @objc final public func failure(_ errorMessage: Swift::String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRInlineInAppMessageData) public class InlineInAppMessageData : SyneriseSDK::BaseModel {
+  @objc final public let campaignHash: Swift::String
+  @objc final public let placementKey: Swift::String
+  @objc final public let variantIdentifier: Swift::String
+  @objc final public let additionalParameters: [Swift::String : Swift::String]?
+  @objc final public let isTest: Swift::Bool
+  @objc deinit
+}
+public typealias SNRPromotionStatusString = Swift::String
+public enum PromotionStatusString {
+  public static let none: Swift::String
+  public static let active: Swift::String
+  public static let assigned: Swift::String
+  public static let redeemed: Swift::String
+}
+@objc(SNRPromotionStatus) public enum PromotionStatus : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRPromotionStatusNone) case none = 0
+  @objc(SNRPromotionStatusActive) case active
+  @objc(SNRPromotionStatusAssigned) case assigned
+  @objc(SNRPromotionStatusRedeemed) case redeemed
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::PromotionStatus
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@objc(SNRClientSessionEndReason) public enum ClientSessionEndReason : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRClientSessionEndReasonUserSignOut) case userSignOut
+  @objc(SNRClientSessionEndReasonSystemSignOut) case systemSignOut
+  @objc(SNRClientSessionEndReasonSessionExpiration) case sessionExpiration
+  @objc(SNRClientSessionEndReasonSessionDestroyed) case sessionDestroyed
+  @objc(SNRClientSessionEndReasonSecurityException) case securityException
+  @objc(SNRClientSessionEndReasonClientRejected) case clientRejected
+  @objc(SNRClientSessionEndReasonUserAccountDeleted) case userAccountDeleted
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc(SNRInitializationConfig) public class InitializationConfig : ObjectiveC::NSObject {
+  @objc public var initialDoNotTrack: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var requestValidationSalt: Swift::String?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRContent) final public class Content : ObjectiveC::NSObject {
+  @objc(generateDocument:success:failure:) public static func generateDocument(slug: Swift::String, success: @escaping (SyneriseSDK::Document) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(generateDocumentWithApiQuery:success:failure:) public static func generateDocument(apiQuery: SyneriseSDK::DocumentApiQuery, success: @escaping (SyneriseSDK::Document) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getRecommendationsV2:success:failure:) public static func getRecommendationsV2(apiQuery: SyneriseSDK::RecommendationApiQuery, success: @escaping (SyneriseSDK::RecommendationResponse) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(generateScreenView:success:failure:) public static func generateScreenView(feedSlug: Swift::String, success: @escaping (SyneriseSDK::ScreenView) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(generateScreenViewWithApiQuery:success:failure:) public static func generateScreenView(apiQuery: SyneriseSDK::ScreenViewApiQuery, success: @escaping (SyneriseSDK::ScreenView) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(generateBrickworksWithApiQuery:success:failure:) public static func generateBrickworks(apiQuery: SyneriseSDK::BrickworksApiQuery, success: @escaping ([Swift::String : Any]) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRSettings) public class Settings : ObjectiveC::NSObject {
+  @objc final public let sdk: SyneriseSDK::GeneralSettings
+  @objc final public let notifications: SyneriseSDK::NotificationsSettings
+  @objc final public let tracker: SyneriseSDK::TrackerSettings
+  @objc final public let inAppMessaging: SyneriseSDK::InAppMessagingSettings
+  @objc final public let injector: SyneriseSDK::InjectorSettings
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotionDiscountTypeDetails) public class PromotionDiscountTypeDetails : SyneriseSDK::BaseModel {
+  @objc final public let name: Swift::String
+  @objc final public let outerScope: Swift::Bool
+  @objc final public let requiredItemsCount: Swift::Int
+  @objc final public let discountedItemsCount: Swift::Int
+  @objc deinit
+}
+@objc(SNRVoucherCodeStatus) public enum VoucherCodeStatus : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRVoucherCodeStatusUnassigned) case unassigned
+  @objc(SNRVoucherCodeStatusAssigned) case assigned
+  @objc(SNRVoucherCodeStatusRedeemed) case redeemed
+  @objc(SNRVoucherCodeStatusCanceled) case canceled
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::VoucherCodeStatus
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(SNRInjectorInAppMessageDelegate) public protocol InjectorInAppMessageDelegate {
+  @objc(SNR_shouldInAppMessageAppear:) optional func snr_shouldInAppMessageAppear(data: SyneriseSDK::InAppMessageData) -> Swift::Bool
+  @objc(SNR_inAppMessageDidAppear:) optional func snr_inAppMessageDidAppear(data: SyneriseSDK::InAppMessageData)
+  @objc(SNR_inAppMessageDidDisappear:) optional func snr_inAppMessageDidDisappear(data: SyneriseSDK::InAppMessageData)
+  @objc(SNR_inAppMessageDidChangeSize:) optional func snr_inAppMessageDidChangeSize(rect: CoreFoundation::CGRect)
+  @objc(SNR_inAppMessageContextIsNeeded:) optional func snr_inAppMessageContextIsNeeded(data: SyneriseSDK::InAppMessageData) -> [Swift::AnyHashable : Any]?
+  @objc(SNR_inAppMessageHandledURLAction:url:) optional func snr_inAppMessageHandledAction(data: SyneriseSDK::InAppMessageData, url: Foundation::URL)
+  @objc(SNR_inAppMessageHandledDeepLinkAction:deepLink:) optional func snr_inAppMessageHandledAction(data: SyneriseSDK::InAppMessageData, deepLink: Swift::String)
+  @objc(SNR_inAppMessageHandledCustomAction:name:parameters:) optional func snr_inAppMessageHandledCustomAction(data: SyneriseSDK::InAppMessageData, name: Swift::String, parameters: [Swift::AnyHashable : Any])
+  @objc(SNR_inAppMessageHandledCustomMethod:name:parameters:completion:) optional func snr_inAppMessageHandledCustomMethod(data: SyneriseSDK::InAppMessageData, name: Swift::String, parameters: [Swift::AnyHashable : Any], completion: SyneriseSDK::InAppCustomMethodCompletion)
+}
+@objc(SNRInjectorInlineInAppMessageDelegate) public protocol InjectorInlineInAppMessageDelegate {
+  @objc(SNR_inlineInAppMessageDidBecomeAvailable:data:) optional func snr_inlineInAppMessageDidBecomeAvailable(view: SyneriseSDK::InlineInAppView, data: SyneriseSDK::InlineInAppMessageData)
+  @objc(SNR_inlineInAppMessageContextIsNeeded:) optional func snr_inlineInAppMessageContextIsNeeded(data: SyneriseSDK::InlineInAppMessageData) -> [Swift::AnyHashable : Any]?
+  @objc(SNR_inlineInAppMessageHandledURLAction:url:) optional func snr_inlineInAppMessageHandledAction(data: SyneriseSDK::InlineInAppMessageData, url: Foundation::URL)
+  @objc(SNR_inlineInAppMessageHandledDeepLinkAction:deepLink:) optional func snr_inlineInAppMessageHandledAction(data: SyneriseSDK::InlineInAppMessageData, deepLink: Swift::String)
+  @objc(SNR_inlineInAppMessageHandledCustomAction:name:parameters:) optional func snr_inlineInAppMessageHandledCustomAction(data: SyneriseSDK::InlineInAppMessageData, name: Swift::String, parameters: [Swift::AnyHashable : Any])
+  @objc(SNR_inlineInAppMessageHandledCustomMethod:name:parameters:completion:) optional func snr_inlineInAppMessageHandledCustomMethod(data: SyneriseSDK::InlineInAppMessageData, name: Swift::String, parameters: [Swift::AnyHashable : Any], completion: SyneriseSDK::InAppCustomMethodCompletion)
+}
+@objc(SNRSyneriseActivityNotAllowed) public protocol SyneriseActivityNotAllowed {
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRInjector) final public class Injector : ObjectiveC::NSObject {
+  @objc public static var inAppContext: [Swift::String : Any] {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+  @objc(setInAppMessageDelegate:) public static func setInAppMessageDelegate(_ delegate: (any SyneriseSDK::InjectorInAppMessageDelegate)?)
+  @objc(setInlineInAppMessageDelegate:) public static func setInlineInAppMessageDelegate(_ delegate: (any SyneriseSDK::InjectorInlineInAppMessageDelegate)?)
+  @objc(notifyInAppContextChange) public static func notifyInAppContextChange()
+  @objc(closeInAppMessageWithCampaignHash:) public static func closeInAppMessage(campaignHash: Swift::String)
+  @objc(createInlineInAppViewWithPlacementKey:) public static func createInlineInAppView(placementKey: Swift::String) -> SyneriseSDK::InlineInAppView?
+}
+@objc(SNRHostApplicationType) public enum HostApplicationType : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRHostApplicationTypeUnknown) case unknown
+  @objc(SNRHostApplicationTypeNative) case native
+  @objc(SNRHostApplicationTypeReactNative) case reactNative
+  @objc(SNRHostApplicationTypeFlutter) case flutter
+  @objc(SNRHostApplicationTypeXamarin) case xamarin
+  @objc(SNRHostApplicationTypeOther) case other
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRToken) public class Token : ObjectiveC::NSObject {
+  @objc final public let tokenString: Swift::String
+  @objc final public let expirationDate: Foundation::Date
+  @objc final public let rlm: Swift::String
+  @objc final public let origin: SyneriseSDK::TokenOrigin
+  @objc final public let clientId: Swift::String?
+  @objc final public let customId: Swift::String?
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRCustomEvent) open class CustomEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithLabel:action:) public init(label: Swift::String, action: Swift::String)
+  @objc(initWithLabel:action:andParams:) public init(label: Swift::String, action: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithType:label:action:andParams:) public init(type: Swift::String, label: Swift::String, action: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@objc(SNRInlineInAppViewDelegate) public protocol InlineInAppViewDelegate {
+  @objc(SNR_inlineInAppViewDidLoad:data:) optional func snr_inlineInAppViewDidLoad(view: SyneriseSDK::InlineInAppView, data: SyneriseSDK::InlineInAppMessageData)
+  @objc(SNR_inlineInAppViewDidUpdate:data:) optional func snr_inlineInAppViewDidUpdate(view: SyneriseSDK::InlineInAppView, data: SyneriseSDK::InlineInAppMessageData)
+  @objc(SNR_inlineInAppViewDidFail:error:) optional func snr_inlineInAppViewDidFail(view: SyneriseSDK::InlineInAppView, error: Foundation::NSError)
+  @objc(SNR_inlineInAppViewDidStartProcessing:) optional func snr_inlineInAppViewDidStartProcessing(view: SyneriseSDK::InlineInAppView)
+  @objc(SNR_inlineInAppViewChangeSizeIsNeeded:data:size:) optional func snr_inlineInAppViewChangeSizeIsNeeded(view: SyneriseSDK::InlineInAppView, data: SyneriseSDK::InlineInAppMessageData, size: SyneriseSDK::InlineInAppSize)
+  @objc(SNR_inlineInAppViewShouldBeRemoved:data:) optional func snr_inlineInAppViewShouldBeRemoved(view: SyneriseSDK::InlineInAppView, data: SyneriseSDK::InlineInAppMessageData)
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRInlineInAppView) @_Concurrency::MainActor @preconcurrency public class InlineInAppView : UIKit::UIView {
+  @objc @_Concurrency::MainActor @preconcurrency weak public var delegate: (any SyneriseSDK::InlineInAppViewDelegate)? {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency public var data: SyneriseSDK::InlineInAppMessageData? {
+    @objc get
+  }
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation::CGRect)
+  @objc deinit
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func didMoveToSuperview()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func removeFromSuperview()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func layoutSubviews()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func canPerformAction(_ action: ObjectiveC::Selector, withSender sender: Any?) -> Swift::Bool
+  @objc(getIdentifier) @_Concurrency::MainActor @preconcurrency public func getIdentifier() -> Swift::String?
+  @objc(setIdentifier:) @_Concurrency::MainActor @preconcurrency public func setIdentifier(_ identifier: Swift::String)
+  @objc(isRendered) @_Concurrency::MainActor @preconcurrency public func isRendered() -> Swift::Bool
+  @objc(getPlacementKey) @_Concurrency::MainActor @preconcurrency public func getPlacementKey() -> Swift::String
+  @objc(getData) @_Concurrency::MainActor @preconcurrency public func getData() -> SyneriseSDK::InlineInAppMessageData?
+  @objc(render) @_Concurrency::MainActor @preconcurrency public func render()
+}
+@_hasMissingDesignatedInitializers @objc(SNRRecommendationSeenEvent) final public class RecommendationSeenEvent : SyneriseSDK::RecommendationEvent {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithLabel:productName:productId:campaignID:campaignHash:andParams:) public init(label: Swift::String, productName: Swift::String, productId: Swift::String, campaignID: Swift::String, campaignHash: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc final public func setCategory(_ category: Swift::String)
+  @objc final public func setURL(_ url: Foundation::URL)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRVoucherCodesResponse) public class VoucherCodesResponse : SyneriseSDK::BaseModel {
+  @objc final public let items: [SyneriseSDK::VoucherCodesData]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRScreenViewAudienceInfo) public class ScreenViewAudienceInfo : SyneriseSDK::BaseModel {
+  @objc public var segments: [Swift::String]?
+  @objc public var query: Swift::String?
+  @objc public var targetType: Swift::String?
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRClientEventsApiQuery) public class ClientEventsApiQuery : ObjectiveC::NSObject {
+  @objc public var actions: [Swift::String]?
+  @objc public var timeFrom: Foundation::Date?
+  @objc public var timeTo: Foundation::Date?
+  @objc public var limit: Foundation::NSNumber?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc(SNRPromotionItemScope) public enum PromotionItemScope : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRPromotionItemScopeLineItem) case lineItem
+  @objc(SNRPromotionItemScopeBasket) case basket
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRRecommendationClickEvent) final public class RecommendationClickEvent : SyneriseSDK::RecommendationEvent {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithLabel:productName:productId:campaignID:campaignHash:andParams:) public init(label: Swift::String, productName: Swift::String, productId: Swift::String, campaignID: Swift::String, campaignHash: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc final public func setCategory(_ category: Swift::String)
+  @objc final public func setURL(_ url: Foundation::URL)
+  @objc deinit
+}
+public enum CrypterDataType : Swift::UInt {
+  case `default`
+  case token
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@objc(SNRPromotionImageType) public enum PromotionImageType : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRPromotionImageTypeImage) case image
+  @objc(SNRPromotionImageTypeThumbnail) case thumbnail
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotionDiscountModeDetails) public class PromotionDiscountModeDetails : SyneriseSDK::BaseModel {
+  @objc final public let discountSteps: [SyneriseSDK::PromotionDiscountStep]
+  @objc final public let discountUsageTrigger: SyneriseSDK::PromotionDiscountUsageTrigger
+  @objc deinit
+}
+@objc(SNRRecommendationFiltersJoinerRule) public enum RecommendationFiltersJoinerRule : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRRecommendationFiltersJoinerRuleNone) case none = -1
+  @objc(SNRRecommendationFiltersJoinerRuleAnd) case and
+  @objc(SNRRecommendationFiltersJoinerRuleOr) case or
+  @objc(SNRRecommendationFiltersJoinerRuleReplace) case replace
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotionVoucherData) public class PromotionVoucherData : SyneriseSDK::BaseModel {
+  @objc final public let code: Swift::String
+  @objc final public let status: SyneriseSDK::VoucherCodeStatus
+  @objc final public let autoGenerated: Swift::Bool
+  @objc final public let lastingAt: Foundation::Date?
+  @objc final public let redeemedAt: Foundation::Date?
+  @objc final public let assignedAt: Foundation::Date
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(_SNR_Logger) public class _SNR_Logger : ObjectiveC::NSObject {
+  @objc public static func setUserDebugModeEnabled(_ enabled: Swift::Bool)
+  @objc public static func setFileLoggingModeEnabled(_ enabled: Swift::Bool)
+  @objc public static func setExtensionModeEnabled(_ enabled: Swift::Bool)
+  @objc public static func userDebug(_ message: Swift::String)
+  @objc public static func userInfo(_ message: Swift::String)
+  @objc public static func userWarning(_ message: Swift::String)
+  @objc public static func userError(_ message: Swift::String)
+  @objc public static func userFatalError(_ message: Swift::String)
+  @objc public static func developmentLog(_ message: Swift::String)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotionResponseMetadata) public class PromotionResponseMetadata : SyneriseSDK::BaseModel {
+  @objc final public let totalCount: Swift::Int
+  @objc final public let totalPages: Swift::Int
+  @objc final public let page: Swift::Int
+  @objc final public let limit: Swift::Int
+  @objc final public let code: Swift::Int
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRInlineInAppViewWrapper) @_Concurrency::MainActor @preconcurrency final public class InlineInAppViewWrapper : UIKit::UIView {
+  @objc @IBInspectable @_Concurrency::MainActor @preconcurrency final public var placementKey: Swift::String? {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency weak final public var delegate: (any SyneriseSDK::InlineInAppViewDelegate)? {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency::MainActor @preconcurrency final public var inlineInAppView: SyneriseSDK::InlineInAppView? {
+    get
+  }
+  @objc @_Concurrency::MainActor @preconcurrency final public var data: SyneriseSDK::InlineInAppMessageData? {
+    @objc get
+  }
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation::CGRect)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @_Concurrency::MainActor @preconcurrency @objc override final public func didMoveToWindow()
+  @objc(configureWithPlacementKey:) @_Concurrency::MainActor @preconcurrency final public func configure(placementKey: Swift::String)
+  @objc(render) @_Concurrency::MainActor @preconcurrency final public func render()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRPromotionResponse) public class PromotionResponse : SyneriseSDK::BaseModel {
+  @objc final public let metadata: SyneriseSDK::PromotionResponseMetadata?
+  @objc final public let items: [SyneriseSDK::Promotion]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRVisitedScreenEvent) final public class VisitedScreenEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@objc(SNRViewTrackerEventViewActionType) public enum ViewTrackerEventViewActionType : Swift::Int {
+  @objc(SNRViewTrackerEventViewActionTypeInteraction) case interaction
+  @objc(SNRViewTrackerEventViewActionTypeVisited) case visited
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(SNRViewTrackerEventViewInteraction) public enum ViewTrackerEventViewInteraction : Swift::Int {
+  @objc(SNRViewTrackerEventViewInteractionClick) case click
+  @objc(SNRViewTrackerEventViewInteractionSlide) case slide
+  @objc(SNRViewTrackerEventViewInteractionCheck) case check
+  @objc(SNRViewTrackerEventViewInteractionSelect) case select
+  @objc(SNRViewTrackerEventViewInteractionTap) case tap
+  @objc(SNRViewTrackerEventViewInteractionUnknown) case unknown
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public let SNRViewTrackerEventAutotrackValueOnClick: Swift::String
+public let SNRViewTrackerEventAutotrackValueOnChange: Swift::String
+public let SNRViewTrackerEventAutotrackValueOnSelect: Swift::String
+@_hasMissingDesignatedInitializers @objc(SNRViewTrackerEvent) final public class ViewTrackerEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithActionType:label:) public init(actionType: SyneriseSDK::ViewTrackerEventViewActionType, label: Swift::String)
+  @objc final public func setViewInteraction(_ viewInteraction: SyneriseSDK::ViewTrackerEventViewInteraction)
+  @objc final public func setViewType(_ viewType: Swift::String)
+  @objc final public func setViewID(_ viewID: Swift::String)
+  @objc final public func setViewScreen(_ viewScreen: Swift::String)
+  @objc final public func setViewText(_ viewText: Swift::String)
+  @objc final public func setViewParameters(_ parameters: [Swift::String : Any])
+  @objc final public func setAutotrackValue(_ autotrackValue: Swift::String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRTrackerDeclarativeTrackingSettings) public class TrackerDeclarativeTrackingSettings : ObjectiveC::NSObject {
+  @objc public var enabled: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+}
+@objc(SNRScreenViewApiQuery) public class ScreenViewApiQuery : ObjectiveC::NSObject {
+  @objc final public let feedSlug: Swift::String
+  @objc public var productID: Swift::String?
+  @objc public var params: [Swift::String : Any]?
+  @objc(initWithFeedSlug:) public init(feedSlug: Swift::String)
+  @objc deinit
+}
+@objc(SNRTrackerParams) final public class TrackerParams : ObjectiveC::NSObject {
+  @objc(makeWithBuilder:) public static func make(with handler: (SyneriseSDK::TrackerParamsBuilder) -> Swift::Void) -> SyneriseSDK::TrackerParams
+  @objc public init(builder: SyneriseSDK::TrackerParamsBuilder)
+  @objc deinit
+}
+@objc(SNRBrickworksApiQuery) public class BrickworksApiQuery : ObjectiveC::NSObject {
+  @objc final public let schemaSlug: Swift::String
+  @objc public var recordSlug: Swift::String?
+  @objc public var recordId: Swift::String?
+  @objc public var context: [Swift::String : Any]?
+  @objc public var fieldContext: [Swift::String : Any]?
+  @objc(initWithSchemaSlug:recordSlug:) public init(schemaSlug: Swift::String, recordSlug: Swift::String)
+  @objc(initWithSchemaSlug:recordId:) public init(schemaSlug: Swift::String, recordId: Swift::String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRRecommendationResponseExtrasSlot) public class RecommendationResponseExtrasSlot : SyneriseSDK::BaseModel {
+  @objc final public let identifier: Swift::Int
+  @objc final public let itemIDs: [Swift::String]
+  @objc final public let name: Swift::String?
+  @objc final public let error: [Swift::String : Any]?
+  @objc deinit
+}
+@objc(SNRPromotionDiscountUsageTrigger) public enum PromotionDiscountUsageTrigger : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRPromotionDiscountUsageTriggerTransaction) case transaction
+  @objc(SNRPromotionDiscountUsageTriggerRedeem) case redeem
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRRecommendation) public class Recommendation : SyneriseSDK::BaseModel {
+  @objc final public let itemID: Swift::String
+  @objc final public let attributes: [Swift::String : Any]
+  @objc public func isAttributeSetForKey(_ key: Swift::String) -> Swift::Bool
+  @objc public func getAttributeSetForKey(_ key: Swift::String) -> Any?
+  @objc deinit
+}
+public typealias SNRNotificationServiceExtensionOptionsKey = Swift::String
+public enum NotificationServiceExtensionOptionsKey {
+  public static let pushDismissProcessing: Swift::String
+}
+@objc(SNRNotificationServiceExtensionDelegate) public protocol NotificationServiceExtensionDelegate {
+  @objc(notificationServiceExtensionDidFailProcessingWithError:) optional func notificationServiceExtensionDidFailProcessing(error: Foundation::NSError)
+  @objc(notificationServiceExtensionDidFailDecryptionWithError:) optional func notificationServiceExtensionDidFailDecryption(error: Foundation::NSError)
+}
+@_inheritsConvenienceInitializers @objc(SNRNotificationServiceExtension) public class NotificationServiceExtension : ObjectiveC::NSObject {
+  @objc(setDelegate:) public static func setDelegate(_ delegate: (any SyneriseSDK::NotificationServiceExtensionDelegate)?)
+  @objc(setNotificationDelegate:) public static func setNotificationDelegate(_ delegate: (any SyneriseSDK::NotificationDelegate)?)
+  @objc(setDebugModeEnabled:) public static func setDebugModeEnabled(_ enabled: Swift::Bool)
+  @objc(setDecryptionFallbackNotificationTitle:andBody:) public static func setDecryptionFallbackNotificationTitleAndBody(title: Swift::String?, body: Swift::String?)
+  @objc(didReceiveNotificationExtensionRequest:withMutableNotificationContent:) public static func didReceiveNotificationExtensionRequest(_ request: UserNotifications::UNNotificationRequest, withMutableNotificationContent notificationContent: UserNotifications::UNMutableNotificationContent)
+  @objc(didReceiveNotificationExtensionRequest:withMutableNotificationContent:options:) public static func didReceiveNotificationExtensionRequest(_ request: UserNotifications::UNNotificationRequest, withMutableNotificationContent notificationContent: UserNotifications::UNMutableNotificationContent, options: [SyneriseSDK::SNRNotificationServiceExtensionOptionsKey : Any]?)
+  @objc(serviceExtensionTimeWillExpireRequest:withMutableNotificationContent:) public static func serviceExtensionTimeWillExpireRequest(_ request: UserNotifications::UNNotificationRequest, withMutableNotificationContent notificationContent: UserNotifications::UNMutableNotificationContent)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRPushCancelledEvent) final public class PushCancelledEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@objc(SNRPromotionDiscountMode) public enum PromotionDiscountMode : Swift::Int, Swift::RawRepresentable {
+  @objc(SNRPromotionDiscountModeStatic) case modeStatic
+  @objc(SNRPromotionDiscountModeStep) case modeStep
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::PromotionDiscountMode
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(SNRClientSignOutMode) public enum ClientSignOutMode : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRClientSignOutModeSignOut) case signOut
+  @objc(SNRClientSignOutModeSignOutWithSessionDestroy) case signOutWithSessionDestroy
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRPushViewedEvent) final public class PushViewedEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRRecognizeClientEvent) final public class RecognizeClientEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithEmail:customIdentify:) convenience public init(email: Swift::String?, customIdentify: Swift::String?)
+  @objc(initWithEmail:customIdentify:parameters:) public init(email: Swift::String?, customIdentify: Swift::String?, parameters: [Swift::String : Any]?)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRProductAddedToCartEvent) final public class ProductAddedToCartEvent : SyneriseSDK::CartEvent {
+  @objc(initWithLabel:sku:finalPrice:quantity:) public init(label: Swift::String, sku: Swift::String, finalPrice: SyneriseSDK::UnitPrice, quantity: Swift::Int)
+  @objc(initWithLabel:sku:finalPrice:quantity:andParams:) public init(label: Swift::String, sku: Swift::String, finalPrice: SyneriseSDK::UnitPrice, quantity: Swift::Int, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(_SNR) final public class _SNR : ObjectiveC::NSObject {
+  @objc public static var _Proxy: any SyneriseSDK::SNRSwiftCommandProxyProtocol {
+    @objc get
+  }
+  @objc public static var Logger: SyneriseSDK::_SNR_Logger.Type {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRInAppMessagingSettings) public class InAppMessagingSettings : ObjectiveC::NSObject {
+  @objc public var checkGlobalControlGroupsOnDefinitionsFetch: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc public var maxDefinitionUpdateIntervalLimit: Foundation::TimeInterval {
+    @objc get
+    @objc set
+  }
+  @objc public var contentBaseUrl: Swift::String? {
+    @objc get
+    @objc set
+  }
+  @objc public var renderingTimeout: Foundation::TimeInterval {
+    @objc get
+    @objc set
+  }
+  @objc public var shouldSendInAppCappingEvent: Swift::Bool {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRRegisteredEvent) final public class RegisteredEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRRecommendationViewEvent) final public class RecommendationViewEvent : SyneriseSDK::RecommendationEvent {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithLabel:campaignID:campaignHash:correlationId:andParams:) public init(label: Swift::String, campaignID: Swift::String, campaignHash: Swift::String, correlationId: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc(initWithLabel:items:campaignID:campaignHash:correlationId:andParams:) public init(label: Swift::String, items: [Swift::String], campaignID: Swift::String, campaignHash: Swift::String, correlationId: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc final public func setItems(_ items: [Swift::String])
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRError) public class SNRError : Foundation::NSError, @unchecked Swift::Sendable {
+  @objc override dynamic public init(domain: Swift::String, code: Swift::Int, userInfo: [Swift::String : Any]?)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRCartEvent) public class CartEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc public func setName(_ name: Swift::String)
+  @objc public func setCategory(_ category: Swift::String)
+  @objc public func setCategories(_ categories: [Swift::String])
+  @objc public func setOffline(_ isOffline: Swift::Bool)
+  @objc public func setRegularPrice(_ price: SyneriseSDK::UnitPrice)
+  @objc public func setDiscountedPrice(_ price: SyneriseSDK::UnitPrice)
+  @objc public func setURL(_ url: Foundation::URL)
+  @objc public func setProducer(_ producer: Swift::String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRTrackerParamsBuilder) final public class TrackerParamsBuilder : ObjectiveC::NSObject {
+  @objc final public func setObject(_ object: Any, forKey key: Swift::String)
+  @objc final public func setString(_ stringValue: Swift::String, forKey key: Swift::String)
+  @objc final public func setInt(_ integerValue: Swift::Int, forKey key: Swift::String)
+  @objc final public func setFloat(_ floatValue: Swift::Float, forKey key: Swift::String)
+  @objc final public func setDouble(_ doubleValue: Swift::Double, forKey key: Swift::String)
+  @objc final public func setBool(_ boolValue: Swift::Bool, forKey key: Swift::String)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(SNRApiErrorBody) public class SNRApiErrorBody : ObjectiveC::NSObject {
+  @objc public var internalErrorCode: Swift::String?
+  @objc public var error: Swift::String?
+  @objc public var message: Swift::String?
+  @objc public var path: Swift::String?
+  @objc public var status: Swift::Int
+  @objc public var errorCauses: [SyneriseSDK::SNRApiErrorCause]?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRHitTimerEvent) final public class HitTimerEvent : SyneriseSDK::Event {
+  @objc override public init(label: Swift::String)
+  @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
+  @objc deinit
+}
+extension SyneriseSDK::TrackerAutoTrackMode : Swift::Equatable {}
+extension SyneriseSDK::TrackerAutoTrackMode : Swift::Hashable {}
+extension SyneriseSDK::TrackerAutoTrackMode : Swift::RawRepresentable {}
+extension SyneriseSDK::PromotionIdentifierType : Swift::Equatable {}
+extension SyneriseSDK::PromotionIdentifierType : Swift::Hashable {}
+extension SyneriseSDK::PromotionDiscountType : Swift::Equatable {}
+extension SyneriseSDK::PromotionDiscountType : Swift::Hashable {}
+extension SyneriseSDK::InternalEventSource : Swift::Equatable {}
+extension SyneriseSDK::InternalEventSource : Swift::Hashable {}
+extension SyneriseSDK::InternalEventSource : Swift::RawRepresentable {}
+extension SyneriseSDK::PromotionType : Swift::Equatable {}
+extension SyneriseSDK::PromotionType : Swift::Hashable {}
+extension SyneriseSDK::TokenOrigin : Swift::Equatable {}
+extension SyneriseSDK::TokenOrigin : Swift::Hashable {}
+extension SyneriseSDK::ClientIdentityProvider : Swift::Equatable {}
+extension SyneriseSDK::ClientIdentityProvider : Swift::Hashable {}
+extension SyneriseSDK::PushNotificationsRegistrationOrigin : Swift::Equatable {}
+extension SyneriseSDK::PushNotificationsRegistrationOrigin : Swift::Hashable {}
+extension SyneriseSDK::SyneriseSource : Swift::Equatable {}
+extension SyneriseSDK::SyneriseSource : Swift::Hashable {}
+extension SyneriseSDK::ClientSex : Swift::Equatable {}
+extension SyneriseSDK::ClientSex : Swift::Hashable {}
+extension SyneriseSDK::ClientSex : Swift::RawRepresentable {}
+extension SyneriseSDK::ClientConditionalAuthStatus : Swift::Equatable {}
+extension SyneriseSDK::ClientConditionalAuthStatus : Swift::Hashable {}
+extension SyneriseSDK::ClientConditionalAuthStatus : Swift::RawRepresentable {}
+extension SyneriseSDK::SNRApiErrorType : Swift::Equatable {}
+extension SyneriseSDK::SNRApiErrorType : Swift::Hashable {}
+extension SyneriseSDK::SNRApiErrorType : Swift::RawRepresentable {}
+extension SyneriseSDK::SNRApiErrorHttpErrorCategory : Swift::Equatable {}
+extension SyneriseSDK::SNRApiErrorHttpErrorCategory : Swift::Hashable {}
+extension SyneriseSDK::SNRApiErrorHttpErrorCategory : Swift::RawRepresentable {}
+extension SyneriseSDK::SNRErrorCode : Swift::Equatable {}
+extension SyneriseSDK::SNRErrorCode : Swift::Hashable {}
+extension SyneriseSDK::SNRErrorCode : Swift::RawRepresentable {}
+extension SyneriseSDK::PromotionStatus : Swift::Equatable {}
+extension SyneriseSDK::PromotionStatus : Swift::Hashable {}
+extension SyneriseSDK::ClientSessionEndReason : Swift::Equatable {}
+extension SyneriseSDK::ClientSessionEndReason : Swift::Hashable {}
+extension SyneriseSDK::VoucherCodeStatus : Swift::Equatable {}
+extension SyneriseSDK::VoucherCodeStatus : Swift::Hashable {}
+extension SyneriseSDK::HostApplicationType : Swift::Equatable {}
+extension SyneriseSDK::HostApplicationType : Swift::Hashable {}
+extension SyneriseSDK::PromotionItemScope : Swift::Equatable {}
+extension SyneriseSDK::PromotionItemScope : Swift::Hashable {}
+extension SyneriseSDK::CrypterDataType : Swift::Equatable {}
+extension SyneriseSDK::CrypterDataType : Swift::Hashable {}
+extension SyneriseSDK::CrypterDataType : Swift::RawRepresentable {}
+extension SyneriseSDK::PromotionImageType : Swift::Equatable {}
+extension SyneriseSDK::PromotionImageType : Swift::Hashable {}
+extension SyneriseSDK::RecommendationFiltersJoinerRule : Swift::Equatable {}
+extension SyneriseSDK::RecommendationFiltersJoinerRule : Swift::Hashable {}
+extension SyneriseSDK::ViewTrackerEventViewActionType : Swift::Equatable {}
+extension SyneriseSDK::ViewTrackerEventViewActionType : Swift::Hashable {}
+extension SyneriseSDK::ViewTrackerEventViewActionType : Swift::RawRepresentable {}
+extension SyneriseSDK::ViewTrackerEventViewInteraction : Swift::Equatable {}
+extension SyneriseSDK::ViewTrackerEventViewInteraction : Swift::Hashable {}
+extension SyneriseSDK::ViewTrackerEventViewInteraction : Swift::RawRepresentable {}
+extension SyneriseSDK::PromotionDiscountUsageTrigger : Swift::Equatable {}
+extension SyneriseSDK::PromotionDiscountUsageTrigger : Swift::Hashable {}
+extension SyneriseSDK::PromotionDiscountMode : Swift::Equatable {}
+extension SyneriseSDK::PromotionDiscountMode : Swift::Hashable {}
+extension SyneriseSDK::ClientSignOutMode : Swift::Equatable {}
+extension SyneriseSDK::ClientSignOutMode : Swift::Hashable {}

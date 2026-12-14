@@ -1,4 +1,4 @@
-# Synerise Flutter SDK (synerise-flutter-sdk) (3.1.1)
+# Synerise Flutter SDK (synerise-flutter-sdk) (3.2.0)
 
 [![Platform](https://img.shields.io/badge/platform-iOS-orange.svg)](https://github.com/synerise/ios-sdk)
 [![Platform](https://img.shields.io/badge/platform-Android-orange.svg)](https://github.com/synerise/android-sdk)
@@ -40,7 +40,8 @@ The development and debugging can be done with Xcode.
   - Xcode 16
   - iOS SDK 18
 * Target deployment:
-  * iOS 13.0+ for SDK versions 2.0.0 and higher
+  * iOS 15.0+ for SDK versions 3.2.0 and higher
+  * iOS 13.0+ for SDK versions 2.0.0 - 3.1.x
   * iOS 9.0+ for SDK versions lower than 2.0.0
 * Integration: Swift Package Manager or CocoaPods (Flutter chooses it, see [iOS configuration](#ios-configuration))
   * Swift Package Manager requires Flutter 3.41 or later (enabled by default since Flutter 3.44)
@@ -59,7 +60,7 @@ This will add a line like this to your package's pubspec.yaml (and run an implic
 
 ```
 dependencies:
-  synerise_flutter_sdk: ^3.1.1
+  synerise_flutter_sdk: ^3.2.0
 ```
 
 Alternatively, your editor might support flutter pub get. Check the docs for your editor to learn more.
@@ -122,9 +123,15 @@ The plugin brings the native SDK from the [synerise-ios-sdk](https://github.com/
 
 ### CocoaPods
 
-If `pod install` fails after a plugin update with `CocoaPods could not find compatible versions for pod "SyneriseSDK"`:
-- If extension targets in `ios/Podfile` contain `pod 'SyneriseSDK'`, set their version to the one used by the plugin.
-- Otherwise, run `pod update SyneriseSDK` in the `ios` directory.
+Since version 3.2.0, the plugin includes the native SDK and doesn't get it from CocoaPods trunk. In `ios/Podfile`:
+- Don't add `pod 'SyneriseSDK'` to the `Runner` target. The plugin provides the framework.
+- In notification extension targets, use the framework included in the plugin:
+  ```ruby
+  target 'NotificationServiceExtension' do
+    use_frameworks!
+    pod 'SyneriseSDK', :path => '.symlinks/plugins/synerise_flutter_sdk/ios'
+  end
+  ```
 
 ## Initialization
 
@@ -135,7 +142,7 @@ Then, generate new `API Key` for `Profile` audience.
 
 ```
 Synerise.initializer()
-  .withClientApiKey("YOUR_PROFILE_API_KEY")
+  .withApiKey("YOUR_PROFILE_API_KEY")
   .init(); 
 ```
 
