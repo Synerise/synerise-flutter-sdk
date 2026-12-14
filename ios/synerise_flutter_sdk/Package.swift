@@ -3,12 +3,12 @@
 
 import PackageDescription
 
-let syneriseSdkVersion: Version = "6.1.3"
+let syneriseSdkVersion: Version = "6.2.0"
 
 let package = Package(
     name: "synerise_flutter_sdk",
     platforms: [
-        .iOS("13.0")
+        .iOS("15.0")
     ],
     products: [
         .library(name: "synerise-flutter-sdk", targets: ["synerise_flutter_sdk"])

@@ -1,6 +1,23 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.2.0] - 2026-12-15
+
+IMPORTANT:
+- [iOS] Minimum deployment target is changed to iOS 15.0 (required by the native iOS SDK 6.2.0). Xcode 27 does not support deployment targets lower than iOS 15.0, and from April 2027 the App Store will not accept apps with a deployment target lower than iOS 15.0. Set the deployment target of your app and its extensions to iOS 15.0 or higher (and `platform :ios` in `ios/Podfile`, if it's set).
+- [iOS] CocoaPods trunk became read-only on December 2, 2026. From this version, apps that use CocoaPods get the native SDK from the plugin, not from CocoaPods trunk. Apps that use Swift Package Manager are not affected. If your `Podfile` declares `pod 'SyneriseSDK'`:
+  - In the `Runner` target, remove it.
+  - In notification extension targets, replace it with `pod 'SyneriseSDK', :path => '.symlinks/plugins/synerise_flutter_sdk/ios'`.
+
+See README or documentation for details.
+
+### Changed
+- [iOS] Update of the native iOS SDK to 6.2.0.
+- [iOS] Increased time limits in the notification service extension, so that operations and network requests are more likely to complete on slow connections.
+- [iOS] Optimization of the notification service extension processing.
+- [iOS] Optimization of the in-app messaging module.
+
+
 ## [3.1.1] - 2026-12-01
 
 ### Fixed
